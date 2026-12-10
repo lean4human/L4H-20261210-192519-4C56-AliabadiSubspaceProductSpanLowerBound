@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K\\subset L$ be a field extension",
+      "id": "field-extension",
+      "lean_fragment": "∀ (K L : Type) [Field K] [Field L] [Algebra K L]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A,B$ be finite positive-dimensional $K$-subspaces of $L$.",
+      "id": "finite-positive-spaces",
+      "lean_fragment": "    (A B : Submodule K L), FiniteDimensional K A → FiniteDimensional K B →\n    0 < finrank K A → 0 < finrank K B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $c\\in L$, $cM=\\{cm\\mid m\\in M\\}$ is a $K$-subspace,",
+      "id": "multiplicative-translates",
+      "lean_fragment": "    (a : L) (M : IntermediateField K L) : Submodule K L :=\n  M.toSubalgebra.toSubmodule.map (LinearMap.mulLeft K a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $a,b\\in L$ and every intermediate field $K\\subsetneq M\\subsetneq L$ with $[M:K]<\\infty$",
+      "id": "eligible-intermediate-fields",
+      "lean_fragment": "  ∀ (a b : L) (M : IntermediateField K L), ⊥ < M → M < ⊤ →\n    FiniteDimensional K M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\dim_K(aM\\cap A)+\\dim_K(bM\\cap B)\\le [M:K]+1.$$",
+      "id": "intersection-bound",
+      "lean_fragment": "      finrank K ↥(translate a M ⊓ A) + finrank K ↥(translate b M ⊓ B) ≤\n        finrank K M + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every pair of $K$-subspaces $S\\subseteq A$ and $T\\subseteq B$ satisfy",
+      "id": "subspace-quantifiers",
+      "lean_fragment": "∀ (S T : Submodule K L), S ≤ A → T ≤ B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product set $ST=\\{st\\mid s\\in S,\\ t\\in T\\}$ spans the $K$-subspace denoted by $\\langle ST\\rangle$ in §2.2 of the paper.",
+      "id": "actual-product-span",
+      "lean_fragment": "Submodule.span K ((S : Set L) * (T : Set L))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\dim_K\\operatorname{span}_K\\{st\\mid s\\in S,\\ t\\in T\\}\\ge\\dim_K S+\\dim_K T-1?$$",
+      "id": "dimension-lower-bound",
+      "lean_fragment": "        finrank K S + finrank K T - 1 ≤\n          finrank K (Submodule.span K ((S : Set L) * (T : Set L)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for a refutation of this universal implication.",
+      "id": "refutation-direction",
+      "lean_fragment": "def refutationTarget : Prop := ¬ claim\n\ndef wishpool_target_prop : Prop := refutationTarget",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73cda101a3e4bc6ec984d78e4151b64abbddbb2a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean definitions encode all eligible intermediate fields, all scalar pairs and the linear span of the pointwise product set. The registered proposition asks for a refutation of the full universal implication.",
+      "credit": "Mohsen Aliabadi proposed Conjecture 38 in Section 5.1 of the journal paper, also Conjecture 5.1 in the preprint. Trureturing records a subsequent Lean refutation in Theorem 1.9 of its fixed Blueprint.",
+      "motivation": "Section 5.1 proposes a linear analogue of a product-set bound used in the paper’s group matching result. It asks whether uniform intersection bounds for scaled intermediate fields force expansion of every contained pair of subspaces.",
+      "statement": "Let $K\\subset L$ be a field extension and let $A,B$ be finite positive-dimensional $K$-subspaces of $L$. Suppose that for every $a,b\\in L$ and every intermediate field $K\\subsetneq M\\subsetneq L$ with $[M:K]<\\infty$,\n\n$$\\dim_K(aM\\cap A)+\\dim_K(bM\\cap B)\\le [M:K]+1.$$\n\nMust every pair of $K$-subspaces $S\\subseteq A$ and $T\\subseteq B$ satisfy\n\n$$\\dim_K\\operatorname{span}_K\\{st\\mid s\\in S,\\ t\\in T\\}\\ge\\dim_K S+\\dim_K T-1?$$\n\nThe Lean target asks for a refutation of this universal implication.",
+      "title": "Aliabadi’s subspace product-span lower bound (Conjecture 38)"
+    },
+    "zh": {
+      "contribution": "Lean 记录所有满足严格包含与有限次数条件的中间域、所有标量对以及实际逐点乘积集合的线性张成。登记命题的证明义务是证伪整条全称蕴涵。",
+      "credit": "原提问由 Mohsen Aliabadi 在论文第 5.1 节提出，期刊版为猜想 38，预印本为猜想 5.1。后续形式化证伪归功于 Trureturing，固定蓝图的定理 1.9 记录其声明。",
+      "motivation": "论文第 5.1 节从群匹配所用的乘积集估计出发，提出对应的线性问题。作者问，对标量倍乘中间域的交空间施加一致上界，能否迫使每对子空间的乘积张成达到给定维数下界。",
+      "statement": "设 $K\\subset L$ 为域扩张，$A,B$ 是 $L$ 中有限维且维数为正的 $K$-子空间。假设对任意 $a,b\\in L$ 及任意满足 $[M:K]<\\infty$ 的中间域 $K\\subsetneq M\\subsetneq L$，都有\n\n$$\\dim_K(aM\\cap A)+\\dim_K(bM\\cap B)\\le [M:K]+1.$$\n\n问任意一对 $K$-子空间 $S\\subseteq A$ 和 $T\\subseteq B$ 是否都满足\n\n$$\\dim_K\\operatorname{span}_K\\{st\\mid s\\in S,\\ t\\in T\\}\\ge\\dim_K S+\\dim_K T-1?$$\n\nLean 目标是证伪这一全称蕴涵。",
+      "title": "Aliabadi 子空间乘积张成空间的维数下界（猜想 38）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192519-4C56-AliabadiSubspaceProductSpanLowerBound",
+  "review_scope": {
+    "boundary_cases": "Scalar zero and zero S or T are allowed by the normalized wording. Both intermediate-field endpoints are excluded. If the dimension sum is zero, truncated subtraction and subtracting one in the written inequality give the same truth value. The certified strict subspaces also refute a strict-subset reading.",
+    "correspondence": {
+      "conclusion": "For every S contained in A and T contained in B, the paper proposes that their product-span dimension is at least the sum of their dimensions minus one. The registered Lean proposition is the negation of this full implication.",
+      "correspondence": "The finite-dimensional and positive-finrank hypotheses, field endpoints, submodule infima and pointwise set product each match the paper and the frozen manuscript. The request, saved publication and frozen Target.lean agree on the Lean statement.",
+      "definitions": "A translate is the submodule image of multiplication by a scalar. The product span is the K-linear span of the pointwise product set as in Section 2.2, printed page 143.",
+      "hypotheses": "A and B are finite positive-dimensional K-subspaces of L. Every a and b in L and every finite-degree intermediate field strictly between K and L must satisfy the stated weak upper bound on the sum of intersection dimensions.",
+      "reviewer": "site-review-akL78kY7-KiLZ_kZh1bzNQ64qDem3QuCTc5UM4NzOQw",
+      "scope": "This review covers the original uncapped conjecture in Section 5.1 and the fixed refutation of that conjecture. The Chowla matching conjecture and the Chowla dimension question have separate coordinates in Section 5.2.",
+      "source_statement": "Mohsen Aliabadi, Conditions for matchability in groups and field extensions II, DOI 10.7151/dmgaa.1461, Section 5.1 Conjecture 38, printed page 154 and PDF page 20. arXiv:2309.14664v3 states the same conjecture at Conjecture 5.1."
+    },
+    "dependencies": "Section 2.2 supplies the product-span notation. The frozen Lean definitions use Mathlib intermediate fields, submodule operations and finite ranks. The later refutation uses the endpoint result in the Trureturing commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+    "domains": "The formal binders use fields in Type and a K-algebra structure on L. All dimensions and scalar actions are over K. The antecedent allows general ambient extensions and restricts only the tested intermediate fields to be finite over K.",
+    "nonvacuity": "The prime-degree rational extension supplies finite-dimensional A and B of dimension six and eligible S and T of dimension five. Its intermediate-field premise holds vacuously by the stated domain restriction, and its product-span bound of at most seven fails the required nine.",
+    "preparer": "site-publication-73cda101a3e4bc6ec984d78e4151b64abbddbb2a",
+    "reviewer": "site-review-akL78kY7-KiLZ_kZh1bzNQ64qDem3QuCTc5UM4NzOQw",
+    "source_sha256": "18717d5b9a6aaa36a12e7adcef1701fff0db94a4b48a4fc3bef98555df7f3745",
+    "target_digest": "e75f25fb567e019bbcabdf11b45a724776edb40eee5629642020c711e82a43cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi"
+    ],
+    "locator": "Mohsen Aliabadi, Conditions for matchability in groups and field extensions II, Discussiones Mathematicae General Algebra and Applications 45 (2025), 135–157. DOI 10.7151/dmgaa.1461. §5.1, Conjecture 38, printed p. 154 (PDF p. 20). The preprint version is §5.1, Conjecture 5.1, arXiv:2309.14664v3 (HTML anchor S5.Thmtheorem1). The notation comes from §2.2.",
+    "path": "README.md",
+    "prior_credit": "The pinned TrureTuring theorem D5.S3.Factorization.Galois.AliabadiSubspaceProductRefutation.result refutes the whole original conjecture. In a degree-seven extension of the rationals the intermediate-field premise is vacuous, and the product span of the chosen five-dimensional subspaces has dimension at most seven, below the proposed lower bound of nine. The fixed Lean source and blueprint are at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4. The dossier links preregistration #23409.",
+    "revision": "73cda101a3e4bc6ec984d78e4151b64abbddbb2a",
+    "sha256": "18717d5b9a6aaa36a12e7adcef1701fff0db94a4b48a4fc3bef98555df7f3745"
+  },
+  "source_digest": "18717d5b9a6aaa36a12e7adcef1701fff0db94a4b48a4fc3bef98555df7f3745",
+  "sources": {
+    "README.md": {
+      "sha256": "18717d5b9a6aaa36a12e7adcef1701fff0db94a4b48a4fc3bef98555df7f3745"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Module\nopen scoped Pointwise\n\n/-- The image of the underlying subspace of `M` under multiplication by `a`. -/\ndef translate {K L : Type} [Field K] [Field L] [Algebra K L]\n    (a : L) (M : IntermediateField K L) : Submodule K L :=\n  M.toSubalgebra.toSubmodule.map (LinearMap.mulLeft K a)\n\n/-- The intersection test for every scalar pair and every finite intermediate field\nstrictly between the base and the ambient field. -/\ndef intersectionPremise {K L : Type} [Field K] [Field L] [Algebra K L]\n    (A B : Submodule K L) : Prop :=\n  ∀ (a b : L) (M : IntermediateField K L), ⊥ < M → M < ⊤ →\n    FiniteDimensional K M →\n      finrank K ↥(translate a M ⊓ A) + finrank K ↥(translate b M ⊓ B) ≤\n        finrank K M + 1\n\n/-- Aliabadi's Conjecture 38 (arXiv Conjecture 5.1). -/\ndef claim : Prop :=\n  ∀ (K L : Type) [Field K] [Field L] [Algebra K L]\n    (A B : Submodule K L), FiniteDimensional K A → FiniteDimensional K B →\n    0 < finrank K A → 0 < finrank K B → intersectionPremise A B →\n      ∀ (S T : Submodule K L), S ≤ A → T ≤ B →\n        finrank K S + finrank K T - 1 ≤\n          finrank K (Submodule.span K ((S : Set L) * (T : Set L)))\n\n/-- The proposition proved by the upstream refutation. -/\ndef refutationTarget : Prop := ¬ claim\n\ndef wishpool_target_prop : Prop := refutationTarget\n",
+    "state": "preparing",
+    "target_digest": "e75f25fb567e019bbcabdf11b45a724776edb40eee5629642020c711e82a43cd"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The algebra structure represents the identity extension as well. In that case the lattice has coincident endpoints and the intermediate-field test is empty.",
+      "clause": "field-extension",
+      "conclusion": "For each extension the claim asserts the same conditional product-span inequality. The registered target takes the negation of the entire claim.",
+      "definitions": "For fields, the unital algebra map K → L is injective and identifies K with its image. This interprets the displayed base-field inclusion.",
+      "dependencies": "The algebra structure supplies the common scalar action for Submodule and IntermediateField, and hence the same ground field for all dimensions.",
+      "hypotheses": "The two Field instances and Algebra instance give an extension with no ambient finite-dimensionality or separability assumption.",
+      "nonvacuity": "The fixed countermodel uses the rational field and an actual degree-seven extension, which lie within the documented field domain.",
+      "quantifiers": "The outer universal binders range over both fields and their algebra structure, before any subspaces or intermediate fields are chosen.",
+      "scope_and_credit": "Aliabadi opens Conjecture 38 with an arbitrary field extension. The degree-seven rational extension belongs to the later Trureturing refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity clauses exclude zero A and zero B. The corresponding conditions for S and T are containment, which allows zero subspaces.",
+      "clause": "finite-positive-spaces",
+      "conclusion": "The four hypotheses qualify A and B in the implication. The conclusion then ranges over the subspaces contained in them.",
+      "definitions": "FiniteDimensional K A and FiniteDimensional K B refer to the underlying modules. On these modules finrank gives dimension over K.",
+      "dependencies": "The finrank inequalities follow the FiniteDimensional premises in claim, so the ranks represent the finite dimensions required in the source.",
+      "hypotheses": "Lean requires finite dimensionality and strictly positive finrank separately for each space. The source gives both requirements for A and B.",
+      "nonvacuity": "The fixed witness chooses A and B both of dimension six and formally supplies finite dimensionality and positivity for both.",
+      "quantifiers": "The universal quantifiers choose A and B independently as K-submodules of L and precede all four dimension hypotheses.",
+      "scope_and_credit": "The finite-positive requirement belongs to Aliabadi’s Conjecture 38. The dimension-six choices belong to the Trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At scalar zero the linear image is the zero submodule, so the original quantifier retains the zero-scalar cases with their usual dimensions.",
+      "clause": "multiplicative-translates",
+      "conclusion": "The definition yields K-submodules used as the two operands translate a M and translate b M in the intersection test.",
+      "definitions": "Mapping the underlying K-submodule of M by LinearMap.mulLeft K a produces the image {am | m ∈ M}, exactly the scalar multiple aM.",
+      "dependencies": "The construction uses the submodule of M.toSubalgebra and multiplication in L. The submodule image therefore stays in the same ambient L.",
+      "hypotheses": "M inherits its K-module structure from the intermediate field. Multiplication by any element of L respects that scalar action.",
+      "nonvacuity": "When an eligible M exists, scalar one gives M itself and scalar zero gives the zero subspace, both evaluated by the same definition.",
+      "quantifiers": "The definition applies to any scalar in L and any actual intermediate field M. The premise applies it separately to a and to b.",
+      "scope_and_credit": "Aliabadi’s symbols aM and bM name scalar multiples of M. The translate definition is the Lean realization of that operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base and ambient fields are excluded. If there is no finite strict intermediate field, the universal test is satisfied vacuously.",
+      "clause": "eligible-intermediate-fields",
+      "conclusion": "Each eligible M must satisfy the translated-intersection bound for all scalar pairs. This whole universal assertion is an antecedent of claim.",
+      "definitions": "Bottom is the image of K and top is the ambient L. FiniteDimensional K M expresses finite extension degree over the base field.",
+      "dependencies": "The intermediate-field order and finite dimensionality model the paper’s term nontrivial proper finite intermediate subfield.",
+      "hypotheses": "The premises ⊥ < M and M < ⊤ enforce both strict containments. Both scalar binders are unrestricted and can take zero.",
+      "nonvacuity": "In the certified prime-degree witness, intermediate fields are precisely the endpoints, so the premise holds for every scalar pair.",
+      "quantifiers": "The premise quantifies over every a and b in L and every IntermediateField K L, with the degree and strictness tests inside that quantifier.",
+      "scope_and_credit": "The domain of the test comes from Conjecture 38. The prime-degree endpoint argument comes from the fixed Trureturing countermodel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is accepted, and choosing zero for one or both scalars gives the usual zero-dimensional intersections on those sides.",
+      "clause": "intersection-bound",
+      "conclusion": "The sum of the dimensions is bounded above by finrank K M plus one. The weak inequality and the additive constant match the source.",
+      "definitions": "The Inf of the two submodules is their intersection. finrank K on the resulting subtype computes the dimension over K.",
+      "dependencies": "Both intersections use the multiplicative translates of the same M, and the right side uses the dimension of that very M over K.",
+      "hypotheses": "For an eligible M, both intersection spaces are finite dimensional since each lies in the finite-dimensional A or B.",
+      "nonvacuity": "The inequality is the complete condition whenever an eligible intermediate field exists. The fixed witness fulfills it by the empty eligible domain.",
+      "quantifiers": "The sum inequality is required pointwise for the chosen scalar pair and intermediate field under the universal quantifiers of the premise.",
+      "scope_and_credit": "The displayed intersection sum is Aliabadi’s premise, which the fixed definition copies with submodule operations and finite rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality and zero subspaces are included in the normalized reading. The paper uses subset notation, and the certified witness has strict inclusions.",
+      "clause": "subspace-quantifiers",
+      "conclusion": "Every eligible pair must satisfy the product-span lower bound. One eligible failure refutes that universal conclusion for its extension and A, B.",
+      "definitions": "The order ≤ on Submodule denotes ordinary inclusion of the underlying K-subspaces, corresponding to the normalized wording in the README.",
+      "dependencies": "Submodule order identifies the underlying set inclusions and ensures that S and T inherit finite dimensionality over K.",
+      "hypotheses": "The hypotheses are precisely S ≤ A and T ≤ B at these binders. Finite dimensions follow from inclusion in their finite-dimensional superspaces.",
+      "nonvacuity": "The witness exhibits dimension-five S and T strictly inside dimension-six A and B. It applies to either reading of the source subset symbols.",
+      "quantifiers": "After the antecedent, the claim binds both S and T universally. Each can be chosen independently subject to its own inclusion.",
+      "scope_and_credit": "The pairwise quantifier comes from Aliabadi’s Conjecture 38. The strict-inclusion certificate is part of the Trureturing resolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either S or T is zero, the product set spans the zero submodule. The operation remains defined for every pair in the universal quantifier.",
+      "clause": "actual-product-span",
+      "conclusion": "The value on the right side of the Lean ≤ inequality is the K-dimension of the span of the actual products occurring in L.",
+      "definitions": "The coercions to Set L expose the pointwise product set and Submodule.span K forms its K-linear span, as defined in the paper’s Section 2.2.",
+      "dependencies": "Pointwise scope provides the product of subsets of L using field multiplication. The span operation then uses the same K-algebra action.",
+      "hypotheses": "S and T are finite-dimensional by containment. Products of finite spanning families span the resulting product space by distributivity and K-bilinearity.",
+      "nonvacuity": "The pinned countermodel bounds this very submodule by the ambient dimension seven and the recorded lower bound is nine.",
+      "quantifiers": "The product is taken for the already chosen pair S and T. Its elements arise from all s ∈ S and all t ∈ T in the same ambient field.",
+      "scope_and_credit": "The notation ⟨ST⟩ and its mathematical meaning come from Aliabadi’s Section 2.2 and Conjecture 38. The certificate evaluates the corresponding Lean span.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the rank sum is zero, natural subtraction reads zero and the written bound reads minus one. Both inequalities hold since the span dimension is nonnegative.",
+      "clause": "dimension-lower-bound",
+      "conclusion": "The Lean ≤ puts the proposed lower bound on the left, equivalent to the paper’s ≥ display. The rank sum minus one has no ambient cap.",
+      "definitions": "The two summands are the finite K-dimensions of S and T. The other dimension is that of the product span defined from their pointwise products.",
+      "dependencies": "The computation uses finrank of each chosen subspace and its product span. When the rank sum is positive, natural subtraction agrees with integer subtraction.",
+      "hypotheses": "Finite dimensionality of the containing spaces ensures finite dimensions of S and T and of their product span, by multiplication of finite spanning sets.",
+      "nonvacuity": "For the fixed witness the proposed bound is 5 + 5 − 1 = 9. The certified dimension at most seven makes that instance fail.",
+      "quantifiers": "The inequality is evaluated for every allowed S and T, after the assumptions on the extension, A and B, and the intersection test.",
+      "scope_and_credit": "The uncapped lower bound is the conclusion of Aliabadi’s Conjecture 38. The upper bound seven for the counterexample is from the later Trureturing theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness respects strict containments as well as the normalized ordinary inclusions. Its ambient degree and subspace dimensions are positive and finite.",
+      "clause": "refutation-direction",
+      "conclusion": "A proof of wishpool_target_prop therefore refutes Aliabadi’s proposed universal product-span bound. The API proof direction is wishpool_solution.",
+      "definitions": "The Lean alias refutationTarget expands to ¬ claim. The claim definition records the positive conjecture from the paper verbatim at the level of its formal clauses.",
+      "dependencies": "The frozen and pinned definitions of translate, intersectionPremise and claim have identical Lean declaration bodies. The upstream result has type ¬ claim.",
+      "hypotheses": "The frozen target requires a refutation of the complete implication. The prior theorem proves that negation with all the original antecedents accounted for.",
+      "nonvacuity": "The pinned endpoint instantiates all four spaces and the full premise, then derives the contradiction between seven and nine.",
+      "quantifiers": "The negation has scope over the whole universal implication, including the choices of the fields, the two outer spaces, and the two inner spaces.",
+      "scope_and_credit": "Aliabadi is the proposer of the original positive conjecture and Trureturing is credited for its later fixed refutation. The two Section 5.2 questions are independent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e8bb3f5e6b84202ddbe79d709e33e27b12a1bc9ecb02886f2ad9deb24779ed8d",
+  "repository": "lean4human/L4H-20261210-192519-4C56-AliabadiSubspaceProductSpanLowerBound",
+  "reviewer_operation": "site-review-akL78kY7-KiLZ_kZh1bzNQ64qDem3QuCTc5UM4NzOQw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and source quotation account for every binder, dimensional hypothesis, strict intermediate-field boundary, intersection term, containment and bound in Aliabadi’s Conjecture 38 and arXiv Conjecture 5.1. The frozen definitions implement scalar translates and the pointwise product span from Section 2.2. The frozen final declaration negates the entire implication as expressly described in both published languages. The cited Trureturing endpoint is the full refutation and the two Section 5.2 questions have distinct original statements.",
+  "source_digest": "18717d5b9a6aaa36a12e7adcef1701fff0db94a4b48a4fc3bef98555df7f3745",
+  "target_id": "proposition"
+}
