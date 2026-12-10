@@ -24,6 +24,30 @@
           "value": "该猜想考察对子空间与真中间域的标量倍乘在交集维数上的限制，是否足以推出乘积张成空间的维数下界。证伪揭示了素数次域扩张中的障碍，即猜想的下界可能超过环境空间的维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Scalar zero and zero S or T are allowed by the normalized wording. Both intermediate-field endpoints are excluded. If the dimension sum is zero, truncated subtraction and subtracting one in the written inequality give the same truth value. The certified strict subspaces also refute a strict-subset reading.",
+        "correspondence": {
+          "conclusion": "For every S contained in A and T contained in B, the paper proposes that their product-span dimension is at least the sum of their dimensions minus one. The registered Lean proposition is the negation of this full implication.",
+          "correspondence": "The finite-dimensional and positive-finrank hypotheses, field endpoints, submodule infima and pointwise set product each match the paper and the frozen manuscript. The request, saved publication and frozen Target.lean agree on the Lean statement.",
+          "definitions": "A translate is the submodule image of multiplication by a scalar. The product span is the K-linear span of the pointwise product set as in Section 2.2, printed page 143.",
+          "hypotheses": "A and B are finite positive-dimensional K-subspaces of L. Every a and b in L and every finite-degree intermediate field strictly between K and L must satisfy the stated weak upper bound on the sum of intersection dimensions.",
+          "reviewer": "site-review-akL78kY7-KiLZ_kZh1bzNQ64qDem3QuCTc5UM4NzOQw",
+          "scope": "This review covers the original uncapped conjecture in Section 5.1 and the fixed refutation of that conjecture. The Chowla matching conjecture and the Chowla dimension question have separate coordinates in Section 5.2.",
+          "source_statement": "Mohsen Aliabadi, Conditions for matchability in groups and field extensions II, DOI 10.7151/dmgaa.1461, Section 5.1 Conjecture 38, printed page 154 and PDF page 20. arXiv:2309.14664v3 states the same conjecture at Conjecture 5.1."
+        },
+        "dependencies": "Section 2.2 supplies the product-span notation. The frozen Lean definitions use Mathlib intermediate fields, submodule operations and finite ranks. The later refutation uses the endpoint result in the Trureturing commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+        "domains": "The formal binders use fields in Type and a K-algebra structure on L. All dimensions and scalar actions are over K. The antecedent allows general ambient extensions and restricts only the tested intermediate fields to be finite over K.",
+        "evidence": {
+          "audit_sha256": "50018afbb86f33caeba2ece6adad4f2533f5bfca4b709129f6af3a8058c6d9c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e8bb3f5e6b84202ddbe79d709e33e27b12a1bc9ecb02886f2ad9deb24779ed8d"
+        },
+        "nonvacuity": "The prime-degree rational extension supplies finite-dimensional A and B of dimension six and eligible S and T of dimension five. Its intermediate-field premise holds vacuously by the stated domain restriction, and its product-span bound of at most seven fails the required nine.",
+        "preparer": "site-publication-73cda101a3e4bc6ec984d78e4151b64abbddbb2a",
+        "reviewer": "site-review-akL78kY7-KiLZ_kZh1bzNQ64qDem3QuCTc5UM4NzOQw",
+        "source_sha256": "18717d5b9a6aaa36a12e7adcef1701fff0db94a4b48a4fc3bef98555df7f3745",
+        "target_digest": "e75f25fb567e019bbcabdf11b45a724776edb40eee5629642020c711e82a43cd"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi"
@@ -34,7 +58,7 @@
         "revision": "73cda101a3e4bc6ec984d78e4151b64abbddbb2a",
         "sha256": "18717d5b9a6aaa36a12e7adcef1701fff0db94a4b48a4fc3bef98555df7f3745"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e75f25fb567e019bbcabdf11b45a724776edb40eee5629642020c711e82a43cd"
     }
   }
