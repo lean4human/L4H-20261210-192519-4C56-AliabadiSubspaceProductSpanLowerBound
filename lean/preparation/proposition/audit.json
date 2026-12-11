@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The algebra encoding includes the identity extension. The displayed field-extension notation is read in its usual general sense.",
+      "clause": "field-extension",
+      "conclusion": "The subsequent dimensions and scalar products are taken over the fixed base K inside L.",
+      "definitions": "The field-valued algebra structure supplies the injective map from K to L and the induced K-linear structures.",
+      "dependencies": "Mathlib supplies Field, Algebra, and the injectivity of the algebra map out of a field.",
+      "hypotheses": "The types are fields and L is a K-algebra. The statement places finiteness requirements on A, B and tested intermediate fields.",
+      "nonvacuity": "The rational field and the degree-seven AdjoinRoot field instantiate the Lean Type binders and give a strict extension.",
+      "quantifiers": "The claim quantifies first over both field types and their field and algebra structures.",
+      "scope_and_credit": "This is the opening of journal Conjecture Thirty-Eight, the same assertion as preprint Conjecture Five dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is excluded for A and B. Equal subspaces and distinct positive dimensions are both allowed.",
+      "clause": "finite-positive-subspaces",
+      "conclusion": "The intersection premise and the bound on all contained pairs use those same A and B.",
+      "definitions": "A and B are submodules for the scalar action of K on L. Their dimensions are finranks of the subtypes.",
+      "dependencies": "Mathlib supplies Submodule, FiniteDimensional and Module.finrank.",
+      "hypotheses": "Each of A and B has its own finiteness hypothesis and its own strict positivity hypothesis.",
+      "nonvacuity": "The fixed certificate takes A and B both equal to the six-dimensional span of the first six positive powers of alpha.",
+      "quantifiers": "Both A and B are chosen universally and independently after the extension.",
+      "scope_and_credit": "The opening of Aliabadi's conjecture specifies finite positive dimensions for both A and B. The identical choice A and B in the upstream witness is one instance of this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplication by zero has image the zero subspace. At a nonzero scalar it is an injective linear map.",
+      "clause": "scalar-multiple",
+      "conclusion": "The two images are the subspaces aM and bM used in the premise.",
+      "definitions": "The intermediate field is viewed as its underlying K-subspace and mapped by left multiplication by the scalar.",
+      "dependencies": "The body uses the intermediate field coercion through Subalgebra and Submodule.map with the Mathlib linear map LinearMap.mulLeft.",
+      "hypotheses": "The scalar may be any element of L, as in the source quantifier.",
+      "nonvacuity": "For any eligible M the image construction is defined for every scalar pair, including the pair of zeros.",
+      "quantifiers": "The map takes any scalar of L and any intermediate field. The premise calls it independently for a and b.",
+      "scope_and_credit": "The journal formula and the README definition agree. Qualification of the helper resolves the original collision with Mathlib's translate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are excluded. When no field passes the guards the quantified premise is true.",
+      "clause": "intermediate-field-domain",
+      "conclusion": "Every M that passes the guards must satisfy the displayed additive dimension bound for every a and b.",
+      "definitions": "Bottom is the image of K and top is L. FiniteDimensional K M expresses finiteness of the extension degree of M over K.",
+      "dependencies": "Mathlib IntermediateField order supplies the endpoints. The upstream countermodel uses IntermediateField.isSimpleOrder_of_finrank_prime.",
+      "hypotheses": "The guards require strict inclusion above K, strict inclusion below L and finite dimension over K.",
+      "nonvacuity": "The degree-seven example has only the two endpoints by primeness of the extension degree. This makes the field test vacuous in that example and leaves the conclusion applicable.",
+      "quantifiers": "For each A and B, the test ranges over all scalar pairs and all intermediate fields subject to three guards.",
+      "scope_and_credit": "The journal says nontrivial proper finite intermediate subfield. The same quantification occurs in the preprint and both frozen language versions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a scalar is zero, its corresponding intersection has dimension zero. Equality at the bound is allowed.",
+      "clause": "intersection-dimension-bound",
+      "conclusion": "The sum uses the two respective intersections and the right-hand side adds one to the degree. The bound is non-strict.",
+      "definitions": "Submodule infimum is intersection. Finrank of M over K is its extension degree.",
+      "dependencies": "This is the body of the qualified intersectionPremise with two calls to the qualified translate.",
+      "hypotheses": "The intersection terms are finite-dimensional as subspaces of A or B in the claim. The degree on the right is finite by the guard on M.",
+      "nonvacuity": "For an eligible M and the pair a=b=0 the sum is zero and the bound holds. Other scalar pairs are still required.",
+      "quantifiers": "The inequality is required at each triple a, b, M satisfying the quantified guards.",
+      "scope_and_credit": "It is the first displayed inequality of journal Conjecture Thirty-Eight. The hypothesis is fully present in the formal claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript explicitly reads inclusion as allowing equality. The zero subspace is also allowed.",
+      "clause": "contained-pairs",
+      "conclusion": "Every eligible pair is subject to the product-span inequality.",
+      "definitions": "The submodule order is inclusion and both subspaces are of the same ambient K-module L.",
+      "dependencies": "Mathlib supplies the submodule partial order. The endpoint passes hstrict.le twice.",
+      "hypotheses": "The respective bounds S ≤ A and T ≤ B give finiteness from A and B by inclusion.",
+      "nonvacuity": "The upstream pair has strict containment on both sides, so it also refutes the reading where both printed subset symbols are strict.",
+      "quantifiers": "S and T are universally quantified after the hypotheses on A and B have been supplied.",
+      "scope_and_credit": "The conclusion starts with all S and T contained in A and B. The frozen inclusive reading is explicit in the assumptions and both translations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either input is the zero subspace the product span is the zero subspace.",
+      "clause": "pointwise-product-span",
+      "conclusion": "The ambient submodule built by this construction is the argument of finrank on the product side of the bound.",
+      "definitions": "The pointwise multiplication on coerced sets forms all field products, and Submodule.span takes their K-linear span in L.",
+      "dependencies": "The term uses open scoped Pointwise together with the Set coercions and Mathlib Submodule.span.",
+      "hypotheses": "S and T are finite-dimensional by containment. Products of their finite bases span the product subspace by bilinearity.",
+      "nonvacuity": "The countermodel bounds the finrank of this very span by the ambient degree seven.",
+      "quantifiers": "The pointwise product uses every element of S and every element of T for the chosen pair.",
+      "scope_and_credit": "Journal Section Two point Two, printed page 143, defines the brackets as the span of the product set in L. Journal Conjecture Thirty-Eight uses those brackets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For dimension sum zero, Lean natural subtraction gives zero and the integer expression gives minus one. Both yield a true inequality against a nonnegative dimension. At positive sums the expressions agree.",
+      "clause": "uncapped-lower-bound",
+      "conclusion": "The demanded lower bound is the sum of the two dimensions minus one, with no ambient dimension cap.",
+      "definitions": "The displayed greater-than-or-equal comparison is written with its lower-bound expression on the left in Lean.",
+      "dependencies": "This uses natural number arithmetic on Mathlib finrank and the actual product span.",
+      "hypotheses": "The field, subspace, dimension, intersection and containment hypotheses all precede this bound.",
+      "nonvacuity": "For the certified five-dimensional pair, the demanded lower bound is nine and the actual product-span dimension is at most seven.",
+      "quantifiers": "The inequality is the result for every pair that satisfies the containments.",
+      "scope_and_credit": "This is the full conclusion of Conjecture Thirty-Eight. The separate Chowla conjecture and capped variants are outside the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The counterexample uses a strict field extension and strict inclusions in the selected pair.",
+      "clause": "positive-conjecture",
+      "conclusion": "The portal freezes Aliabadi's affirmative universal dimension implication. Its refutation is expressed by a proof of the negation of the frozen target.",
+      "definitions": "Wishpool's required target symbol is a direct alias for the positive claim.",
+      "dependencies": "Unfolding the alias and the three prefixed declarations gives the fixed TrureTuring claim. The pinned result supplies the negation for wishpool_disproof.",
+      "hypotheses": "All source conditions occur in the claim's implication and its quantified premise.",
+      "nonvacuity": "The full antecedent is instantiated by the degree-seven certificate. Its nine-versus-seven contradiction proves the negation of the universal claim.",
+      "quantifiers": "The alias retains every universal field, subspace, scalar and intermediate-field binder in the qualified claim.",
+      "scope_and_credit": "Mohsen Aliabadi proposed the claim. The prior Lean refutation and its blueprint are credited to TrureTuring at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d82e77e706949f459a4c34ffbd1956e7d65a1e44b79c17b1fb2c914a83ae1d4",
+  "repository": "lean4human/L4H-20261210-192519-4C56-AliabadiSubspaceProductSpanLowerBound",
+  "reviewer_operation": "site-review-VPCl-QCwrnBG4hk3KFon7h6aYZtVlhg9negt7VcQ4ys",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Directly compared journal PDF pages 9 and 20 with the frozen source quote and both language statements, and checked the matching preprint version-three HTML. The nine anchors cover the field extension, both dimension conditions, unrestricted scalar images, the finite strict intermediate-field range, the intersection inequality, contained pairs, actual product span, the uncapped lower bound and positive target polarity. The production correction request, HTTP success response, frozen review entry and current management details agree on the same problem and repository and bind this review to revision 4. The target digest equals the SHA-256 of the downloaded Target.lean, and its bytes match the corrected Lean input. Comparing the old and current Lean bodies yields exact text equality after removing the prefix from the three helper names. The old wishpool alias selected the negation and the corrected alias selects the claim. Both revised language statements drop the old description of the target as a refutation. The prior credit and bibliographic references match the prior management snapshot. The journal and preprint version-three locators were checked against the supplied originals, and the earlier preprint locators were cross-checked against the fixed dossier. The pinned theorem at line 176 and blueprint Theorem One point Nine cover the entire negation. The degree-seven field, dimension-six outer spaces, strict dimension-five subspaces, full intersection premise and actual product-span upper bound give the required contradiction. The original trusted run 48670978677 diagnosed a translate declaration collision at target elaboration, and its plan lists zero proof shards. Its evidence belongs to the original candidate. Shared KaTeX version 0.19.1 rendered 38 English formulas and 37 Chinese formulas with zero errors and warnings.",
+  "source_digest": "25972e08e10c030be477755a63ab74e42a81739649cb38bcee098ee3cdcc02e7",
+  "target_id": "proposition"
+}

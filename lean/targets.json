@@ -24,6 +24,30 @@
           "value": "该猜想考察对子空间与真中间域的标量倍乘在交集维数上的限制，是否足以推出乘积张成空间的维数下界。证伪揭示了素数次域扩张中的障碍，即猜想的下界可能超过环境空间的维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero scalars are included, both intermediate-field endpoints are excluded, and subspace inclusion allows equality in the frozen reading. At dimension sum zero natural subtraction preserves the inequality's truth value. The strict-inclusion reading of the printed subspace symbols is also refuted by the certified witness.",
+        "correspondence": {
+          "conclusion": "For every pair of contained subspaces, the product-span dimension is at least the sum of their dimensions minus one. The frozen target is the positive assertion of that implication.",
+          "correspondence": "The English and Chinese current statements give the same quantifiers, guards and two inequalities. The source quote and translated source in management details also agree with the journal and the version-three HTML. Each submitted excerpt is verbatim from the frozen manuscript and its Lean counterpart is verbatim from the frozen target.",
+          "definitions": "Journal Section Two point Two on printed page 143 defines the product span. Scaled intermediate fields are images under scalar multiplication, intersections are submodule infima, and the product is the linear span of the pointwise product in L.",
+          "hypotheses": "The two outer subspaces are finite and have positive dimension. All scalar pairs are tested against every finite intermediate field strictly above the base and strictly below the ambient field. Each sum of intersection dimensions is bounded above by the intermediate extension degree plus one.",
+          "reviewer": "site-review-VPCl-QCwrnBG4hk3KFon7h6aYZtVlhg9negt7VcQ4ys",
+          "scope": "The target is the whole of Conjecture Thirty-Eight in the two Lean Type domains used by the source encoding. The surrounding matchability motivation and the separate Chowla conjecture supply context. The earlier theorem cited as prior credit establishes the full negation.",
+          "source_statement": "Journal Section Five point One, Conjecture Thirty-Eight, printed page 154 and PDF page 20. Preprint version three has the same conjecture at S5.Thmtheorem1. Both statements quantify the extension, finite positive-dimensional A and B, the full intersection premise and all contained S and T."
+        },
+        "dependencies": "The target imports Mathlib. The solution imports Target and the pinned TrureTuring module at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4. The PDF, the version-three HTML, the production correction, the original trusted CI plan and log, and the fixed Lean file and blueprint support the review.",
+        "domains": "K and L are fields with an injective algebra map. Both pairs of subspaces lie in L over K. Scalar arguments range over L, and finite intermediate fields strictly between K and L form the test domain. Finiteness of S and T and of their product span follows from the finite dimensions of A and B.",
+        "evidence": {
+          "audit_sha256": "b8ab707e74e64bbe4c4dc32301cefeab1851f293f022553c3ee600166332d624",
+          "owner_pull_request": 2,
+          "proposal_sha256": "4d82e77e706949f459a4c34ffbd1956e7d65a1e44b79c17b1fb2c914a83ae1d4"
+        },
+        "nonvacuity": "In the degree-seven rational extension the field test holds because there are no strictly intermediate fields. The six-dimensional outer subspaces and five-dimensional inner subspaces realize every outer hypothesis and both containments. Applying the lower bound would require dimension nine for a subspace of a seven-dimensional field.",
+        "preparer": "site-publication-c22a7abd0d1e1094e5b89251e6e0d6641f8c3130",
+        "reviewer": "site-review-VPCl-QCwrnBG4hk3KFon7h6aYZtVlhg9negt7VcQ4ys",
+        "source_sha256": "25972e08e10c030be477755a63ab74e42a81739649cb38bcee098ee3cdcc02e7",
+        "target_digest": "44f43ffec5cf9d998276dc3b6c01104d002a0e305b3020c59342b225af68c506"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi"
@@ -34,7 +58,7 @@
         "revision": "c22a7abd0d1e1094e5b89251e6e0d6641f8c3130",
         "sha256": "25972e08e10c030be477755a63ab74e42a81739649cb38bcee098ee3cdcc02e7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44f43ffec5cf9d998276dc3b6c01104d002a0e305b3020c59342b225af68c506"
     }
   }
