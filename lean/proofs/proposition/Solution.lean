@@ -2,7 +2,6 @@
 import Target
 import D5.S3.Factorization.Galois.AliabadiSubspaceProductRefutation
 
--- The imported TrureTuring refutation is licensed under Apache-2.0.
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro targetClaim
   refine D5.S3.Factorization.Galois.AliabadiSubspaceProductRefutation.result ?_
